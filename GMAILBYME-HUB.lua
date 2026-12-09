@@ -39,3 +39,32 @@ status.TextSize = 14
 status.Parent = frame
 
 screenGui.Parent = player:WaitForChild("PlayerGui")
+-- CLOSE BUTTON
+local closeButton = Instance.new("TextButton")
+closeButton.Size = UDim2.fromOffset(35, 35)
+closeButton.Position = UDim2.new(1, -40, 0, 5)
+closeButton.BackgroundColor3 = Color3.fromRGB(180, 45, 45)
+closeButton.Text = "X"
+closeButton.TextColor3 = Color3.new(1, 1, 1)
+closeButton.TextSize = 18
+closeButton.Font = Enum.Font.GothamBold
+closeButton.Parent = frame
+
+closeButton.MouseButton1Click:Connect(function()
+    screenGui:Destroy()
+end)
+
+-- MINIMIZE BUTTON
+local minimizeButton = Instance.new("TextButton")
+minimizeButton.Size = UDim2.fromOffset(35, 35)
+minimizeButton.Position = UDim2.new(1, -80, 0, 5)
+minimizeButton.BackgroundColor3 = Color3.fromRGB(60, 60, 75)
+minimizeButton.Text = "-"
+minimizeButton.TextColor3 = Color3.new(1, 1, 1)
+minimizeButton.TextSize = 22
+minimizeButton.Font = Enum.Font.GothamBold
+minimizeButton.Parent = frame
+
+minimizeButton.MouseButton1Click:Connect(function()
+    status.Visible = not status.Visible
+end)
