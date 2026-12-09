@@ -203,3 +203,73 @@ minimizeButton.MouseButton1Click:Connect(function()
         minimizeButton.Text = "-"
     end
 end)
+-- GMAILBYME HUB v1.1 NEON EDITION
+
+local TweenService = game:GetService("TweenService")
+
+-- MAIN WINDOW
+frame.BackgroundColor3 = Color3.fromRGB(13, 17, 27)
+
+local frameStroke = Instance.new("UIStroke")
+frameStroke.Color = Color3.fromRGB(0, 200, 255)
+frameStroke.Thickness = 2
+frameStroke.Parent = frame
+
+-- CONTENT PANEL
+content.BackgroundColor3 = Color3.fromRGB(20, 27, 40)
+
+local contentStroke = Instance.new("UIStroke")
+contentStroke.Color = Color3.fromRGB(0, 150, 220)
+contentStroke.Thickness = 1.5
+contentStroke.Parent = content
+
+-- NEON TABS
+local tabs = {
+    mainTab,
+    functionsTab,
+    settingsTab,
+    aboutTab
+}
+
+local activeTab = mainTab
+
+local function updateTab(selected)
+    activeTab = selected
+
+    for _, tab in ipairs(tabs) do
+        local active = tab == selected
+
+        local color = active
+            and Color3.fromRGB(0, 120, 170)
+            or Color3.fromRGB(30, 38, 52)
+
+        TweenService:Create(
+            tab,
+            TweenInfo.new(0.2),
+            {BackgroundColor3 = color}
+        ):Play()
+
+        tab.TextColor3 = active
+            and Color3.fromRGB(255, 255, 255)
+            or Color3.fromRGB(170, 210, 225)
+    end
+end
+
+for _, tab in ipairs(tabs) do
+    tab.Font = Enum.Font.GothamBold
+    tab.TextSize = 14
+
+    local stroke = Instance.new("UIStroke")
+    stroke.Color = Color3.fromRGB(0, 190, 255)
+    stroke.Thickness = 1
+    stroke.Transparency = 0.35
+    stroke.Parent = tab
+
+    tab.MouseButton1Click:Connect(function()
+        updateTab(tab)
+    end)
+end
+
+updateTab(mainTab)
+
+print("GMAILBYME HUB v1.1 NEON LOADED")
