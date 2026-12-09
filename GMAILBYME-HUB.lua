@@ -12,8 +12,8 @@ screenGui.ResetOnSpawn = false
 local frame = Instance.new("Frame")
 frame.Active = true
 frame.Name = "Main"
-frame.Size = UDim2.fromOffset(300, 220)
-frame.Position = UDim2.new(0.5, -150, 0.5, -110)
+frame.Size = UDim2.fromOffset(420, 300)
+frame.Position = UDim2.new(0.5, -210, 0.5, -150)
 frame.BackgroundColor3 = Color3.fromRGB(20, 20, 25)
 frame.Parent = screenGui
 
@@ -202,7 +202,7 @@ minimizeButton.MouseButton1Click:Connect(function()
         frame.Size = UDim2.fromOffset(300, 50)
         minimizeButton.Text = "+"
     else
-        frame.Size = UDim2.fromOffset(300, 220)
+        frame.Size = UDim2.fromOffset(420, 300)
         minimizeButton.Text = "-"
     end
 end)
