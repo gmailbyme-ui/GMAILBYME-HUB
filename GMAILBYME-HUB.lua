@@ -10,6 +10,7 @@ screenGui.Name = "GMAILBYME"
 screenGui.ResetOnSpawn = false
 
 local frame = Instance.new("Frame")
+frame.Active = true
 frame.Name = "Main"
 frame.Size = UDim2.fromOffset(300, 220)
 frame.Position = UDim2.new(0.5, -150, 0.5, -110)
@@ -153,7 +154,9 @@ local dragInput
 local dragStart
 local startPosition
 
-frame.InputBegan:Connect(function(input)
+title.Active = true
+
+title.InputBegan:Connect(function(input)
     if input.UserInputType == Enum.UserInputType.MouseButton1
     or input.UserInputType == Enum.UserInputType.Touch then
 
