@@ -1,55 +1,65 @@
 
--- GMAILBYME HUB v1.0
+-- GMAILBYME HUB v1.1 NEON EDITION
 -- Created by GMAILBYME
 
 local Players = game:GetService("Players")
-local player = Players.LocalPlayer
+local UserInputService = game:GetService("UserInputService")
+local TweenService = game:GetService("TweenService")
 
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- SCREEN GUI
 local screenGui = Instance.new("ScreenGui")
 screenGui.Name = "GMAILBYME"
 screenGui.ResetOnSpawn = false
+screenGui.Parent = playerGui
 
+-- MAIN WINDOW
 local frame = Instance.new("Frame")
-frame.Active = true
 frame.Name = "Main"
 frame.Size = UDim2.fromOffset(420, 300)
 frame.Position = UDim2.new(0.5, -210, 0.5, -150)
-frame.BackgroundColor3 = Color3.fromRGB(20, 20, 25)
+frame.BackgroundColor3 = Color3.fromRGB(13, 17, 27)
+frame.BorderSizePixel = 0
 frame.Parent = screenGui
 
 local corner = Instance.new("UICorner")
-corner.CornerRadius = UDim.new(0, 12)
+corner.CornerRadius = UDim.new(0, 14)
 corner.Parent = frame
 
+local frameStroke = Instance.new("UIStroke")
+frameStroke.Color = Color3.fromRGB(0, 200, 255)
+frameStroke.Thickness = 2
+frameStroke.Parent = frame
+
+-- TITLE
 local title = Instance.new("TextLabel")
-title.Size = UDim2.new(1, 0, 0, 50)
+title.Size = UDim2.new(1, -100, 0, 50)
+title.Position = UDim2.fromOffset(12, 0)
 title.BackgroundTransparency = 1
 title.Text = "GMAILBYME HUB"
-title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.TextColor3 = Color3.fromRGB(50, 220, 255)
 title.TextSize = 22
 title.Font = Enum.Font.GothamBold
+title.TextXAlignment = Enum.TextXAlignment.Left
+title.Active = true
 title.Parent = frame
 
-local status = Instance.new("TextLabel")
-status.Position = UDim2.fromOffset(10, 65)
-status.Size = UDim2.new(1, -20, 0, 35)
-status.BackgroundTransparency = 1
-status.Text = "Welcome, " .. player.Name
-status.TextColor3 = Color3.fromRGB(180, 180, 190)
-status.TextSize = 14
-status.Parent = frame
-
-screenGui.Parent = player:WaitForChild("PlayerGui")
 -- CLOSE BUTTON
 local closeButton = Instance.new("TextButton")
 closeButton.Size = UDim2.fromOffset(35, 35)
-closeButton.Position = UDim2.new(1, -40, 0, 5)
-closeButton.BackgroundColor3 = Color3.fromRGB(180, 45, 45)
+closeButton.Position = UDim2.new(1, -42, 0, 7)
+closeButton.BackgroundColor3 = Color3.fromRGB(170, 45, 55)
 closeButton.Text = "X"
 closeButton.TextColor3 = Color3.new(1, 1, 1)
 closeButton.TextSize = 18
 closeButton.Font = Enum.Font.GothamBold
 closeButton.Parent = frame
+
+local closeCorner = Instance.new("UICorner")
+closeCorner.CornerRadius = UDim.new(0, 8)
+closeCorner.Parent = closeButton
 
 closeButton.MouseButton1Click:Connect(function()
     screenGui:Destroy()
@@ -58,54 +68,58 @@ end)
 -- MINIMIZE BUTTON
 local minimizeButton = Instance.new("TextButton")
 minimizeButton.Size = UDim2.fromOffset(35, 35)
-minimizeButton.Position = UDim2.new(1, -80, 0, 5)
-minimizeButton.BackgroundColor3 = Color3.fromRGB(60, 60, 75)
+minimizeButton.Position = UDim2.new(1, -84, 0, 7)
+minimizeButton.BackgroundColor3 = Color3.fromRGB(35, 75, 100)
 minimizeButton.Text = "-"
 minimizeButton.TextColor3 = Color3.new(1, 1, 1)
 minimizeButton.TextSize = 22
 minimizeButton.Font = Enum.Font.GothamBold
 minimizeButton.Parent = frame
 
+local minCorner = Instance.new("UICorner")
+minCorner.CornerRadius = UDim.new(0, 8)
+minCorner.Parent = minimizeButton
+
+-- BODY
+local body = Instance.new("Frame")
+body.Name = "Body"
+body.Position = UDim2.fromOffset(10, 58)
+body.Size = UDim2.new(1, -20, 1, -68)
+body.BackgroundTransparency = 1
+body.Parent = frame
+
 -- SIDE MENU
 local menu = Instance.new("Frame")
-menu.Name = "SideMenu"
-menu.Size = UDim2.fromOffset(100, 165)
-menu.Position = UDim2.fromOffset(10, 55)
+menu.Size = UDim2.fromOffset(112, 220)
 menu.BackgroundTransparency = 1
-menu.Parent = frame
+menu.Parent = body
 
-local function createTab(name, position)
-    local button = Instance.new("TextButton")
-    button.Size = UDim2.fromOffset(95, 35)
-    button.Position = UDim2.fromOffset(0, position)
-    button.BackgroundColor3 = Color3.fromRGB(40, 40, 50)
-    button.Text = name
-    button.TextColor3 = Color3.new(1, 1, 1)
-    button.TextSize = 14
-    button.Font = Enum.Font.Gotham
-    button.Parent = menu
-    return button
-end
-
-local mainTab = createTab("Main", 0)
-local functionsTab = createTab("Functions", 42)
-local settingsTab = createTab("Settings", 84)
-local aboutTab = createTab("About", 126)
--- CONTENT PAGES
 local content = Instance.new("Frame")
-content.Size = UDim2.fromOffset(175, 155)
-content.Position = UDim2.fromOffset(115, 55)
-content.BackgroundColor3 = Color3.fromRGB(30, 30, 40)
-content.Parent = frame
+content.Position = UDim2.fromOffset(122, 0)
+content.Size = UDim2.new(1, -122, 1, 0)
+content.BackgroundColor3 = Color3.fromRGB(20, 27, 40)
+content.BorderSizePixel = 0
+content.Parent = body
 
+local contentCorner = Instance.new("UICorner")
+contentCorner.CornerRadius = UDim.new(0, 10)
+contentCorner.Parent = content
+
+local contentStroke = Instance.new("UIStroke")
+contentStroke.Color = Color3.fromRGB(0, 160, 220)
+contentStroke.Thickness = 1.5
+contentStroke.Parent = content
+
+-- PAGES
 local function createPage(name, message)
     local page = Instance.new("TextLabel")
     page.Name = name
-    page.Size = UDim2.new(1, 0, 1, 0)
+    page.Size = UDim2.new(1, -20, 1, -20)
+    page.Position = UDim2.fromOffset(10, 10)
     page.BackgroundTransparency = 1
     page.Text = message
-    page.TextColor3 = Color3.new(1, 1, 1)
-    page.TextSize = 16
+    page.TextColor3 = Color3.fromRGB(225, 240, 255)
+    page.TextSize = 17
     page.Font = Enum.Font.Gotham
     page.TextWrapped = true
     page.Visible = false
@@ -113,61 +127,122 @@ local function createPage(name, message)
     return page
 end
 
-local mainPage = createPage("Main", "Welcome to GMAILBYME HUB!")
-local functionsPage = createPage("Functions", "Your functions will be here.")
-local settingsPage = createPage("Settings", "Settings")
-local aboutPage = createPage("About", "GMAILBYME HUB v1.0")
+local pages = {
+    Main = createPage("Main", "Welcome, " .. player.Name .. "!"),
+    Functions = createPage("Functions", "Your functions will be here."),
+    Settings = createPage("Settings", "GMAILBYME HUB Settings"),
+    About = createPage("About", "GMAILBYME HUB v1.1\nNEON EDITION")
+}
 
-mainPage.Visible = true
+pages.Main.Visible = true
 
-local function showPage(selectedPage)
-    mainPage.Visible = false
-    functionsPage.Visible = false
-    settingsPage.Visible = false
-    aboutPage.Visible = false
-    selectedPage.Visible = true
+-- TAB BUTTONS
+local tabs = {}
+local selectedTab = "Main"
+
+local function createTab(name, position)
+    local button = Instance.new("TextButton")
+    button.Size = UDim2.fromOffset(112, 42)
+    button.Position = UDim2.fromOffset(0, position)
+    button.BackgroundColor3 = Color3.fromRGB(30, 38, 52)
+    button.BorderSizePixel = 0
+    button.Text = name
+    button.TextColor3 = Color3.fromRGB(180, 210, 225)
+    button.TextSize = 14
+    button.Font = Enum.Font.GothamBold
+    button.Parent = menu
+
+    local tabCorner = Instance.new("UICorner")
+    tabCorner.CornerRadius = UDim.new(0, 8)
+    tabCorner.Parent = button
+
+    local tabStroke = Instance.new("UIStroke")
+    tabStroke.Color = Color3.fromRGB(0, 170, 220)
+    tabStroke.Thickness = 1
+    tabStroke.Transparency = 0.4
+    tabStroke.Parent = button
+
+    tabs[name] = button
+
+    button.MouseButton1Click:Connect(function()
+        selectedTab = name
+
+        for tabName, tab in pairs(tabs) do
+            local active = tabName == name
+
+            TweenService:Create(
+                tab,
+                TweenInfo.new(0.2),
+                {
+                    BackgroundColor3 = active
+                        and Color3.fromRGB(0, 110, 155)
+                        or Color3.fromRGB(30, 38, 52)
+                }
+            ):Play()
+
+            pages[tabName].Visible = active
+        end
+    end)
+
+    return button
 end
 
-mainTab.MouseButton1Click:Connect(function()
-    showPage(mainPage)
+createTab("Main", 0)
+createTab("Functions", 50)
+createTab("Settings", 100)
+createTab("About", 150)
+
+-- INITIAL TAB
+tabs.Main.BackgroundColor3 = Color3.fromRGB(0, 110, 155)
+
+-- MINIMIZE / RESTORE
+local minimized = false
+
+minimizeButton.MouseButton1Click:Connect(function()
+    minimized = not minimized
+
+    body.Visible = not minimized
+
+    if minimized then
+        frame.Size = UDim2.fromOffset(420, 50)
+        minimizeButton.Text = "+"
+    else
+        frame.Size = UDim2.fromOffset(420, 300)
+        minimizeButton.Text = "-"
+    end
 end)
 
-functionsTab.MouseButton1Click:Connect(function()
-    showPage(functionsPage)
-end)
-
-settingsTab.MouseButton1Click:Connect(function()
-    showPage(settingsPage)
-end)
-
-aboutTab.MouseButton1Click:Connect(function()
-    showPage(aboutPage)
-end)
--- SMOOTH DRAG
-local UserInputService = game:GetService("UserInputService")
-
+-- DRAG WINDOW
 local dragging = false
+local dragInput
 local dragStart
 local startPosition
 
-title.Active = true
-
 title.InputBegan:Connect(function(input)
-    if input.UserInputType == Enum.UserInputType.Touch
-    or input.UserInputType == Enum.UserInputType.MouseButton1 then
+    if input.UserInputType == Enum.UserInputType.MouseButton1
+        or input.UserInputType == Enum.UserInputType.Touch then
 
         dragging = true
         dragStart = input.Position
         startPosition = frame.Position
+
+        input.Changed:Connect(function()
+            if input.UserInputState == Enum.UserInputState.End then
+                dragging = false
+            end
+        end)
+    end
+end)
+
+title.InputChanged:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseMovement
+        or input.UserInputType == Enum.UserInputType.Touch then
+        dragInput = input
     end
 end)
 
 UserInputService.InputChanged:Connect(function(input)
-    if dragging and (
-        input.UserInputType == Enum.UserInputType.Touch
-        or input.UserInputType == Enum.UserInputType.MouseMovement
-    ) then
-
+    if dragging and input == dragInput then
         local delta = input.Position - dragStart
 
         frame.Position = UDim2.new(
@@ -179,97 +254,4 @@ UserInputService.InputChanged:Connect(function(input)
     end
 end)
 
-UserInputService.InputEnded:Connect(function(input)
-    if input.UserInputType == Enum.UserInputType.Touch
-    or input.UserInputType == Enum.UserInputType.MouseButton1 then
-        dragging = false
-    end
-end)
--- MINIMIZE FIX
-local minimized = false
-
-minimizeButton.MouseButton1Click:Connect(function()
-    minimized = not minimized
-
-    menu.Visible = not minimized
-    content.Visible = not minimized
-    status.Visible = not minimized
-
-    if minimized then
-        frame.Size = UDim2.fromOffset(300, 50)
-        minimizeButton.Text = "+"
-    else
-        frame.Size = UDim2.fromOffset(420, 300)
-        minimizeButton.Text = "-"
-    end
-end)
--- GMAILBYME HUB v1.1 NEON EDITION
-
-local TweenService = game:GetService("TweenService")
-
--- MAIN WINDOW
-frame.BackgroundColor3 = Color3.fromRGB(13, 17, 27)
-
-local frameStroke = Instance.new("UIStroke")
-frameStroke.Color = Color3.fromRGB(0, 200, 255)
-frameStroke.Thickness = 2
-frameStroke.Parent = frame
-
--- CONTENT PANEL
-content.BackgroundColor3 = Color3.fromRGB(20, 27, 40)
-
-local contentStroke = Instance.new("UIStroke")
-contentStroke.Color = Color3.fromRGB(0, 150, 220)
-contentStroke.Thickness = 1.5
-contentStroke.Parent = content
-
--- NEON TABS
-local tabs = {
-    mainTab,
-    functionsTab,
-    settingsTab,
-    aboutTab
-}
-
-local activeTab = mainTab
-
-local function updateTab(selected)
-    activeTab = selected
-
-    for _, tab in ipairs(tabs) do
-        local active = tab == selected
-
-        local color = active
-            and Color3.fromRGB(0, 120, 170)
-            or Color3.fromRGB(30, 38, 52)
-
-        TweenService:Create(
-            tab,
-            TweenInfo.new(0.2),
-            {BackgroundColor3 = color}
-        ):Play()
-
-        tab.TextColor3 = active
-            and Color3.fromRGB(255, 255, 255)
-            or Color3.fromRGB(170, 210, 225)
-    end
-end
-
-for _, tab in ipairs(tabs) do
-    tab.Font = Enum.Font.GothamBold
-    tab.TextSize = 14
-
-    local stroke = Instance.new("UIStroke")
-    stroke.Color = Color3.fromRGB(0, 190, 255)
-    stroke.Thickness = 1
-    stroke.Transparency = 0.35
-    stroke.Parent = tab
-
-    tab.MouseButton1Click:Connect(function()
-        updateTab(tab)
-    end)
-end
-
-updateTab(mainTab)
-
-print("GMAILBYME HUB v1.1 NEON LOADED")
+print("GMAILBYME HUB v1.1 NEON EDITION LOADED")
