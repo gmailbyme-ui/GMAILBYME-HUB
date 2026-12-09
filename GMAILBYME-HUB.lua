@@ -93,3 +93,55 @@ local mainTab = createTab("Main", 0)
 local functionsTab = createTab("Functions", 42)
 local settingsTab = createTab("Settings", 84)
 local aboutTab = createTab("About", 126)
+-- CONTENT PAGES
+local content = Instance.new("Frame")
+content.Size = UDim2.fromOffset(175, 155)
+content.Position = UDim2.fromOffset(115, 55)
+content.BackgroundColor3 = Color3.fromRGB(30, 30, 40)
+content.Parent = frame
+
+local function createPage(name, message)
+    local page = Instance.new("TextLabel")
+    page.Name = name
+    page.Size = UDim2.new(1, 0, 1, 0)
+    page.BackgroundTransparency = 1
+    page.Text = message
+    page.TextColor3 = Color3.new(1, 1, 1)
+    page.TextSize = 16
+    page.Font = Enum.Font.Gotham
+    page.TextWrapped = true
+    page.Visible = false
+    page.Parent = content
+    return page
+end
+
+local mainPage = createPage("Main", "Welcome to GMAILBYME HUB!")
+local functionsPage = createPage("Functions", "Your functions will be here.")
+local settingsPage = createPage("Settings", "Settings")
+local aboutPage = createPage("About", "GMAILBYME HUB v1.0")
+
+mainPage.Visible = true
+
+local function showPage(selectedPage)
+    mainPage.Visible = false
+    functionsPage.Visible = false
+    settingsPage.Visible = false
+    aboutPage.Visible = false
+    selectedPage.Visible = true
+end
+
+mainTab.MouseButton1Click:Connect(function()
+    showPage(mainPage)
+end)
+
+functionsTab.MouseButton1Click:Connect(function()
+    showPage(functionsPage)
+end)
+
+settingsTab.MouseButton1Click:Connect(function()
+    showPage(settingsPage)
+end)
+
+aboutTab.MouseButton1Click:Connect(function()
+    showPage(aboutPage)
+end)
