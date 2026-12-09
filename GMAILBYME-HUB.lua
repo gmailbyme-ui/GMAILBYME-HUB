@@ -66,22 +66,6 @@ minimizeButton.TextSize = 22
 minimizeButton.Font = Enum.Font.GothamBold
 minimizeButton.Parent = frame
 
-local minimized = false
-
-minimizeButton.MouseButton1Click:Connect(function()
-    minimized = not minimized
-
-    menu.Visible = not minimized
-    content.Visible = not minimized
-
-    if minimized then
-        frame.Size = UDim2.fromOffset(300, 50)
-        minimizeButton.Text = "+"
-    else
-        frame.Size = UDim2.fromOffset(300, 220)
-        minimizeButton.Text = "-"
-    end
-end)
 -- SIDE MENU
 local menu = Instance.new("Frame")
 menu.Name = "SideMenu"
@@ -202,5 +186,23 @@ UserInputService.InputChanged:Connect(function(input)
             startPosition.Y.Scale,
             startPosition.Y.Offset + delta.Y
         )
+    end
+end)
+-- MINIMIZE FIX
+local minimized = false
+
+minimizeButton.MouseButton1Click:Connect(function()
+    minimized = not minimized
+
+    menu.Visible = not minimized
+    content.Visible = not minimized
+    status.Visible = not minimized
+
+    if minimized then
+        frame.Size = UDim2.fromOffset(300, 50)
+        minimizeButton.Text = "+"
+    else
+        frame.Size = UDim2.fromOffset(300, 220)
+        minimizeButton.Text = "-"
     end
 end)
