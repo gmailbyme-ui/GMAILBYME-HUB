@@ -68,3 +68,28 @@ minimizeButton.Parent = frame
 minimizeButton.MouseButton1Click:Connect(function()
     status.Visible = not status.Visible
 end)
+-- SIDE MENU
+local menu = Instance.new("Frame")
+menu.Name = "SideMenu"
+menu.Size = UDim2.fromOffset(100, 165)
+menu.Position = UDim2.fromOffset(10, 55)
+menu.BackgroundTransparency = 1
+menu.Parent = frame
+
+local function createTab(name, position)
+    local button = Instance.new("TextButton")
+    button.Size = UDim2.fromOffset(95, 35)
+    button.Position = UDim2.fromOffset(0, position)
+    button.BackgroundColor3 = Color3.fromRGB(40, 40, 50)
+    button.Text = name
+    button.TextColor3 = Color3.new(1, 1, 1)
+    button.TextSize = 14
+    button.Font = Enum.Font.Gotham
+    button.Parent = menu
+    return button
+end
+
+local mainTab = createTab("Main", 0)
+local functionsTab = createTab("Functions", 42)
+local settingsTab = createTab("Settings", 84)
+local aboutTab = createTab("About", 126)
